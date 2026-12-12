@@ -19,7 +19,7 @@
   };
 
   const CONFIG = {
-    version: '0.8.1-static',
+    version: '0.9.0-static',
     defaultProvider: 'pollinations',
     providers: [PROVIDER],
     demoEnabled: true,
