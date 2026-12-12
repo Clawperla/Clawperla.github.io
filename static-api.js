@@ -1,6 +1,7 @@
 /* Статическая облачная версия: заменяет локальный Node API на Pollinations + Judge0. */
 (() => {
   'use strict';
+  window.__CLOUD_STATIC__ = true;
 
   const originalFetch = window.fetch.bind(window);
   const PROVIDER = {
@@ -19,7 +20,7 @@
   };
 
   const CONFIG = {
-    version: '0.9.0-static',
+    version: '0.9.1-static',
     defaultProvider: 'pollinations',
     providers: [PROVIDER],
     demoEnabled: true,
