@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f5f4ef">
+  <meta name="application-version" content="0.11.0">
   <title>Решатель задач по C++</title>
   <meta name="description" content="Вставьте условие задачи — получите решение на C++17 с подсветкой кода, объяснением и проверкой компиляции.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <script src="/theme-init.js?v=0.10.0"></script>
+  <script src="/theme-init.js?v=0.11.0"></script>
   <link rel="preload" href="/vendor/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=0.10.0">
-  <script src="/vendor/highlight.min.js?v=0.10.0" defer></script>
+  <link rel="stylesheet" href="/styles.css?v=0.11.0">
+  <script src="/vendor/highlight.min.js?v=0.11.0" defer></script>
   <script src="/static-api.js"></script>
-  <script src="/app.js?v=0.10.0" defer></script>
+  <script src="/app.js?v=0.11.0" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#problem">Перейти к полю ввода</a>
@@ -31,9 +32,9 @@
       </a>
 
       <div class="header-actions">
-        <span class="status-pill" id="serverStatus" title="Состояние сервера">
+        <span class="status-pill" id="serverStatus" title="Состояние сервиса">
           <span class="status-dot" aria-hidden="true"></span>
-          <span id="serverStatusText">проверяю сервер</span>
+          <span id="serverStatusText">облачная версия</span>
         </span>
         <button class="tour-button" id="historyBtn" type="button" aria-label="История" aria-haspopup="dialog" title="История">
           <span class="tour-button-mark" aria-hidden="true">↺</span>
@@ -57,6 +58,11 @@
     <strong>Это облачная урезанная версия.</strong>
     Здесь нет локальной Ollama, офлайн-режима и серверных лимитов: запросы идут в Pollinations, проверка C++ — в Judge0.
     Полноценная версия с локальной моделью, Windows-компилятором и офлайн-режимом — <a href="https://github.com/Clawperla/cpp-solver" target="_blank" rel="noopener noreferrer">на GitHub</a>.
+  </div>
+
+  <div class="privacy-banner" id="privacyBanner" role="note">
+    <span class="privacy-icon" aria-hidden="true">!</span>
+    <p><strong>Конфиденциальность.</strong> <span id="privacyText">В облачной версии условие задачи всегда отправляется в Pollinations, а код при проверке — в Judge0. Это публичные внешние сервисы. Не вводите пароли и секретные данные.</span></p>
   </div>
 
   <main class="shell">
@@ -87,9 +93,9 @@
 
         <div class="composer-foot">
           <div class="composer-meta">
-            <button class="key-status" id="keyStatus" type="button" title="Настроить API">
+            <button class="key-status" id="keyStatus" type="button" title="Провайдер и данные">
               <span class="status-dot" aria-hidden="true"></span>
-              <span id="keyStatusText">Проверяю настройки…</span>
+              <span id="keyStatusText">Pollinations · бесплатно</span>
             </button>
 
             <div class="level-picker" role="group" aria-label="Детализация объяснения">
@@ -119,7 +125,7 @@
       <div class="setup-bar" id="setupBar" hidden>
         <div class="setup-text">
           <span class="setup-dot" aria-hidden="true"></span>
-          <span id="setupText">Для решения задач нужен API-ключ.</span>
+          <span id="setupText">Подключаю облачную версию…</span>
         </div>
         <div class="setup-actions">
           <button type="button" class="text-button" id="setupSettingsBtn">Настроить</button>
@@ -203,7 +209,7 @@
 
       <div class="demo-note" id="demoNote" hidden>
         <span class="demo-note-icon" aria-hidden="true">i</span>
-        <span>Демонстрационный пример. Модель не вызывалась. Для реальных задач добавьте API-ключ.</span>
+        <span>Демонстрационный пример. Модель не вызывалась. В облаке реальные задачи обрабатывает Pollinations.</span>
         <button type="button" class="text-button" id="demoNoteSettings">Настроить</button>
       </div>
 
@@ -326,8 +332,8 @@
 
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <p>C++17</p>
-      <p><button type="button" class="footer-link" id="footerSettings">Настройки</button> · <button type="button" class="footer-link" id="aboutBtn">О системе</button> · <a class="footer-link" href="https://github.com/Clawperla/cpp-solver" target="_blank" rel="noopener noreferrer">GitHub ↗</a> · <a class="footer-link" href="/tasks/">База задач</a></p>
+      <p>C++17 · <span class="footer-version">v0.11.0</span></p>
+      <p><button type="button" class="footer-link" id="footerSettings">Настройки</button> · <button type="button" class="footer-link" id="aboutBtn">О системе</button> · <button type="button" class="footer-link" id="footerDemo">Демо</button> · <a class="footer-link" href="https://github.com/Clawperla/cpp-solver" target="_blank" rel="noopener noreferrer">GitHub ↗</a> · <a class="footer-link" href="/tasks/">База задач</a></p>
     </div>
   </footer>
 
@@ -336,7 +342,7 @@
     <div class="tour-spotlight" id="tourSpotlight" hidden></div>
     <section class="tour-card" id="tourCard" role="dialog" aria-modal="true" aria-labelledby="tourTitle" aria-describedby="tourText">
       <div class="tour-progress">
-        <span id="tourStepLabel">1 / 16</span>
+        <span id="tourStepLabel">1 / 18</span>
         <div class="tour-progress-track" aria-hidden="true"><span id="tourProgressFill"></span></div>
       </div>
       <h2 id="tourTitle" aria-live="polite">Как пользоваться</h2>
@@ -364,7 +370,7 @@
           </svg>
         </button>
       </div>
-      <p class="settings-intro">Сведения о локальном сервере, модели и ограничениях. Данные не отправляются наружу.</p>
+      <p class="settings-intro">Сведения об облачной сборке и ограничениях. Задача уходит в Pollinations, код при проверке — в Judge0.</p>
       <div class="about-list" id="aboutList"></div>
       <div class="settings-actions">
         <span class="field-hint">GPL-3.0-or-later</span>
@@ -455,7 +461,7 @@
         </button>
       </div>
 
-      <p class="settings-intro">Провайдер и доступ. Ключ нужен только для внешнего API и хранится в этом браузере.</p>
+      <p class="settings-intro">В облачной версии используется бесплатный Pollinations; API-ключ не нужен. Полная версия с локальной моделью — в GitHub.</p>
 
       <div class="field">
         <label for="providerSelect">Провайдер</label>
@@ -468,10 +474,10 @@
         <p class="local-note" id="localNote" hidden></p>
       </div>
 
-      <div class="field" id="apiKeyField">
-        <label for="apiKey">API-ключ</label>
+      <div class="field" id="apiKeyField" hidden>
+        <label for="apiKey">API-ключ (не требуется)</label>
         <div class="key-row">
-          <input type="password" id="apiKey" name="apiKey" autocomplete="new-password" spellcheck="false" maxlength="512" placeholder="Вставьте ключ">
+          <input type="password" id="apiKey" name="apiKey" autocomplete="new-password" spellcheck="false" maxlength="512" placeholder="Не требуется">
           <button type="button" class="key-toggle" id="toggleKey" aria-label="Показать ключ" aria-pressed="false">
             <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>
@@ -482,7 +488,7 @@
           </button>
         </div>
         <p class="field-hint server-key-hint" id="serverKeyHint" hidden></p>
-        <p class="field-hint" id="keyHelp">Ключ выдаётся провайдером.</p>
+        <p class="field-hint" id="keyHelp">Pollinations работает без ключа.</p>
       </div>
 
       <div class="field" id="modelField">
@@ -528,15 +534,15 @@
         <p class="field-hint">Тема сохранится в этом браузере.</p>
       </div>
 
-      <div class="settings-note" id="settingsKeyNote">
+      <div class="settings-note" id="settingsKeyNote" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>
         </svg>
-        <span>Ключ не сохраняется на сервере. Если на сервере задан ключ, поле можно оставить пустым.</span>
+        <span>В облачной версии API-ключ не используется.</span>
       </div>
 
       <div class="settings-actions">
-        <button type="button" class="danger-link" id="forgetKey">Удалить ключ из браузера</button>
+        <button type="button" class="danger-link" id="forgetKey" hidden>Удалить ключ из браузера</button>
         <div class="settings-action-buttons">
           <button type="button" class="secondary-button" id="cancelSettings">Отмена</button>
           <button type="submit" class="primary-button" id="saveSettings">Сохранить</button>
