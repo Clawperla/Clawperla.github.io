@@ -4240,6 +4240,29 @@ html.tour-open {
   }
 }
 
+.presentation-cta {
+  margin: 16px 0 0;
+}
+
+.presentation-cta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 9px;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.presentation-cta a:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
 .hosted-notice {
   width: min(1040px, calc(100% - 48px));
   margin: 18px auto 0;
