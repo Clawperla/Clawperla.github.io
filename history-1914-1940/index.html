@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="light">
+<html lang="ru" data-theme="neon">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,7 @@
     <meta name="description" content="Подробный справочник по истории России 1914–1940: Первая мировая война, революции 1917 года, Гражданская война, НЭП, индустриализация и коллективизация, репрессии и внешняя политика 1930-х. 10 тем, даты, персоналии и таблицы.">
     <meta name="robots" content="index, follow">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" id="themeColorMeta" content="#245a7a">
+    <meta name="theme-color" id="themeColorMeta" content="#070812">
 
     <!-- Если страница переедет на другой адрес, обновите canonical, og:url и url в JSON-LD. -->
     <link rel="canonical" href="https://clawperla.github.io/history-1914-1940/">
@@ -27,13 +27,10 @@
     <script>
         (function () {
             try {
-                var savedTheme = localStorage.getItem('history1914_theme');
-                if (savedTheme !== 'light' && savedTheme !== 'dark') {
-                    savedTheme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-                }
-                document.documentElement.dataset.theme = savedTheme;
+                var savedTheme = localStorage.getItem('history1914_theme_v2');
+                document.documentElement.dataset.theme = savedTheme === 'light' ? 'light' : 'neon';
             } catch (error) {
-                document.documentElement.dataset.theme = 'light';
+                document.documentElement.dataset.theme = 'neon';
             }
         })();
     </script>
@@ -115,36 +112,38 @@
     color-scheme: light;
 }
 
-html[data-theme="dark"] {
-    --bg: #11151c;
-    --bg-soft: #171c25;
-    --paper: #1a202a;
-    --paper-2: #161b23;
-    --text: #eae5da;
-    --muted: #aaa397;
-    --line: #2c3542;
-    --line-strong: #3b4655;
-    --accent: #92c2e1;
-    --accent-strong: #c3e2f5;
-    --accent-soft: #1d2c39;
-    --accent-2: #e28d76;
-    --date-bg: #4a3d1d;
-    --date-line: #77622a;
-    --highlight-bg: #3c3218;
-    --note-bg: #1b222d;
-    --note-border: #46505f;
-    --warn-bg: #2a2020;
-    --warn-border: #6e4339;
-    --ok-bg: #1e2a22;
-    --ok-border: #3d5a47;
-    --table-head: #232b37;
-    --mark-bg: #6b551d;
-    --mark-current: #d99a2b;
-    --mark-current-text: #17130a;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 22px 50px -36px rgba(0, 0, 0, .9);
-    --header-bg: rgba(17, 21, 28, .9);
-    --toast-bg: #eae5da;
-    --toast-text: #11151c;
+html[data-theme="neon"] {
+    --bg: #070812;
+    --bg-soft: #0b0e1f;
+    --paper: rgba(15, 18, 39, .88);
+    --paper-2: rgba(9, 12, 29, .74);
+    --text: #ecebff;
+    --muted: #a7a5cf;
+    --line: rgba(126, 143, 255, .22);
+    --line-strong: rgba(126, 143, 255, .42);
+    --accent: #00f0ff;
+    --accent-strong: #8ff8ff;
+    --accent-soft: rgba(0, 240, 255, .1);
+    --accent-2: #ff2d95;
+    --date-bg: rgba(255, 45, 149, .2);
+    --date-line: #ff2d95;
+    --highlight-bg: rgba(181, 55, 242, .28);
+    --note-bg: rgba(17, 20, 44, .8);
+    --note-border: #b537f2;
+    --warn-bg: rgba(255, 45, 149, .12);
+    --warn-border: #ff2d95;
+    --ok-bg: rgba(57, 255, 20, .08);
+    --ok-border: #39ff14;
+    --table-head: rgba(181, 55, 242, .2);
+    --mark-bg: rgba(0, 240, 255, .35);
+    --mark-current: #ff2d95;
+    --mark-current-text: #0b0714;
+    --shadow: 0 0 26px rgba(0, 240, 255, .07), 0 28px 70px -40px rgba(0, 0, 0, .95);
+    --header-bg: rgba(7, 8, 18, .82);
+    --toast-bg: #00f0ff;
+    --toast-text: #06101a;
+    /* В неоновой теме для текста используется более технологичный шрифт без засечек. */
+    --font-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
     color-scheme: dark;
 }
@@ -171,11 +170,15 @@ body {
     overflow-wrap: break-word;
 }
 
-html[data-theme="dark"] body {
+html[data-theme="neon"] body {
     background:
-        radial-gradient(70rem 32rem at 88% -8%, rgba(146, 194, 225, .07), transparent 62%),
-        radial-gradient(56rem 30rem at 0% 18%, rgba(226, 141, 118, .05), transparent 58%),
+        linear-gradient(rgba(0, 240, 255, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 45, 149, .028) 1px, transparent 1px),
+        radial-gradient(70rem 38rem at 88% -8%, rgba(255, 45, 149, .18), transparent 62%),
+        radial-gradient(60rem 34rem at 0% 18%, rgba(0, 240, 255, .13), transparent 58%),
+        radial-gradient(52rem 34rem at 50% 112%, rgba(181, 55, 242, .16), transparent 62%),
         var(--bg);
+    background-size: 46px 46px, 46px 46px, auto, auto, auto, auto;
     background-attachment: fixed;
 }
 
@@ -327,11 +330,16 @@ button { color: inherit; }
     border-color: var(--accent);
     color: #fff;
 }
-html[data-theme="dark"] #editBtn[aria-pressed="true"] { color: #0d1b26; }
+html[data-theme="neon"] #editBtn[aria-pressed="true"] {
+    background: linear-gradient(135deg, #ff2d95, #b537f2);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 0 20px rgba(255, 45, 149, .35);
+}
 
 .theme-icon-sun { display: none; }
-html[data-theme="dark"] .theme-icon-sun { display: inline-block; }
-html[data-theme="dark"] .theme-icon-moon { display: none; }
+html[data-theme="neon"] .theme-icon-sun { display: inline-block; }
+html[data-theme="neon"] .theme-icon-moon { display: none; }
 
 .icon-btn {
     display: inline-flex;
@@ -568,7 +576,7 @@ kbd {
 .edit-banner { border-color: var(--warn-border); background: var(--warn-bg); color: var(--text); }
 .notice p, .edit-banner p { margin: 0; }
 .notice strong, .edit-banner strong { font-weight: 700; }
-html[data-theme="dark"] .notice { border-color: #2d4a5d; }
+html[data-theme="neon"] .notice { border-color: rgba(0, 240, 255, .28); }
 
 .article { display: block; }
 .topic {
@@ -867,6 +875,161 @@ article[contenteditable="true"] .table-wrap { outline: 1px dashed var(--line-str
     .hero-facts li { padding: 6px 9px; font-size: .72rem; }
 }
 
+/* ===== Неоновая тема: градиенты, светящиеся акценты ===== */
+html[data-theme="neon"] .site-header {
+    box-shadow: 0 10px 40px -24px rgba(0, 240, 255, .45);
+}
+html[data-theme="neon"] .site-header::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ff2d95 18%, #00f0ff 50%, #b537f2 82%, transparent);
+    box-shadow: 0 0 14px rgba(0, 240, 255, .45);
+    opacity: .9;
+}
+html[data-theme="neon"] .brand .icon {
+    color: #00f0ff;
+    filter: drop-shadow(0 0 6px rgba(0, 240, 255, .7));
+}
+html[data-theme="neon"] .brand-text {
+    background: linear-gradient(90deg, #00f0ff, #b537f2 55%, #ff2d95);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+html[data-theme="neon"] .hero h1 {
+    background: linear-gradient(90deg, #8ff8ff 0%, #e2d1ff 36%, #ff9ed2 68%, #ff2d95 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 24px rgba(255, 45, 149, .22));
+}
+html[data-theme="neon"] .hero h1 .years {
+    background: linear-gradient(90deg, #00f0ff, #b537f2 55%, #ff2d95);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+html[data-theme="neon"] .eyebrow::before {
+    background: linear-gradient(90deg, #ff2d95, #00f0ff);
+    box-shadow: 0 0 10px rgba(0, 240, 255, .5);
+}
+html[data-theme="neon"] .hero-facts li {
+    border-color: rgba(0, 240, 255, .28);
+    background: rgba(10, 13, 31, .55);
+    color: #dffaff;
+    box-shadow: 0 0 16px rgba(0, 240, 255, .1), inset 0 0 12px rgba(181, 55, 242, .08);
+}
+html[data-theme="neon"] .toc-card {
+    border: 1px solid transparent;
+    background:
+        linear-gradient(var(--paper), var(--paper)) padding-box,
+        linear-gradient(135deg, rgba(255, 45, 149, .55), rgba(0, 240, 255, .45), rgba(181, 55, 242, .55)) border-box;
+}
+html[data-theme="neon"] .toc-list a.is-active {
+    border-left-color: #ff2d95;
+    background: linear-gradient(90deg, rgba(255, 45, 149, .16), rgba(0, 240, 255, .1));
+    color: #fff;
+}
+html[data-theme="neon"] .topic {
+    border: 1px solid transparent;
+    background:
+        linear-gradient(180deg, rgba(14, 17, 38, .93), rgba(9, 11, 27, .93)) padding-box,
+        linear-gradient(135deg, rgba(255, 45, 149, .62), rgba(0, 240, 255, .48), rgba(181, 55, 242, .58)) border-box;
+}
+html[data-theme="neon"] .topic h2 {
+    border-bottom-color: rgba(0, 240, 255, .22);
+    background: linear-gradient(90deg, #a6f7ff, #e0ccff 48%, #ff9ed2);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 14px rgba(0, 240, 255, .15));
+}
+html[data-theme="neon"] .num {
+    background: linear-gradient(135deg, #00f0ff, #b537f2 55%, #ff2d95);
+    color: #060811;
+    -webkit-text-fill-color: #060811;
+    box-shadow: 0 0 16px rgba(0, 240, 255, .3), 0 0 24px rgba(255, 45, 149, .2);
+}
+html[data-theme="neon"] .topic h3::before {
+    background: linear-gradient(180deg, #00f0ff, #ff2d95);
+    box-shadow: 0 0 10px rgba(0, 240, 255, .5);
+}
+html[data-theme="neon"] .table-wrap {
+    border: 1px solid transparent;
+    background:
+        linear-gradient(rgba(12, 15, 34, .92), rgba(9, 11, 27, .92)) padding-box,
+        linear-gradient(135deg, rgba(0, 240, 255, .4), rgba(181, 55, 242, .45), rgba(255, 45, 149, .35)) border-box;
+}
+html[data-theme="neon"] thead th {
+    background: linear-gradient(135deg, rgba(255, 45, 149, .22), rgba(0, 240, 255, .1));
+    color: #dff8ff;
+}
+html[data-theme="neon"] .note {
+    box-shadow: 0 0 26px rgba(181, 55, 242, .1);
+}
+html[data-theme="neon"] .progress span {
+    background: linear-gradient(90deg, #00f0ff, #b537f2, #ff2d95);
+    box-shadow: 0 0 10px rgba(0, 240, 255, .6);
+}
+html[data-theme="neon"] .btn {
+    background: rgba(12, 15, 34, .65);
+    border-color: rgba(0, 240, 255, .22);
+    color: var(--text);
+}
+html[data-theme="neon"] .btn:hover {
+    background: rgba(0, 240, 255, .08);
+    border-color: #00f0ff;
+    color: #fff;
+    box-shadow: 0 0 18px rgba(0, 240, 255, .22);
+}
+html[data-theme="neon"] .btn .icon { color: #8ff8ff; }
+html[data-theme="neon"] .icon-btn {
+    background: rgba(12, 15, 34, .65);
+    border-color: rgba(0, 240, 255, .22);
+    color: #9ef9ff;
+}
+html[data-theme="neon"] .icon-btn:hover {
+    background: rgba(0, 240, 255, .08);
+    border-color: #00f0ff;
+}
+html[data-theme="neon"] #searchInput {
+    background: rgba(6, 9, 22, .75);
+    border-color: rgba(0, 240, 255, .2);
+}
+html[data-theme="neon"] #searchInput:focus {
+    border-color: #00f0ff;
+    box-shadow: 0 0 0 3px rgba(0, 240, 255, .12);
+}
+html[data-theme="neon"] .to-top {
+    border-color: rgba(0, 240, 255, .35);
+    background: rgba(12, 15, 34, .8);
+    color: #9ef9ff;
+    box-shadow: 0 0 20px rgba(0, 240, 255, .18), 0 10px 30px -20px #000;
+}
+html[data-theme="neon"] .to-top:hover {
+    background: linear-gradient(135deg, #00f0ff, #b537f2);
+    border-color: transparent;
+    color: #060811;
+}
+html[data-theme="neon"] .toast {
+    box-shadow: 0 0 24px rgba(0, 240, 255, .3);
+}
+html[data-theme="neon"] .skip-link {
+    background: linear-gradient(135deg, #ff2d95, #b537f2);
+    color: #fff;
+}
+html[data-theme="neon"] .site-footer {
+    border-top-color: rgba(0, 240, 255, .18);
+}
+
 /* ===== Печать ===== */
 @media print {
     @page { size: A4; margin: 18mm 16mm; }
@@ -875,6 +1038,7 @@ article[contenteditable="true"] .table-wrap { outline: 1px dashed var(--line-str
     body {
         background: #fff !important;
         color: #000 !important;
+        font-family: Georgia, "PT Serif", "Times New Roman", serif !important;
         font-size: 11pt;
         line-height: 1.5;
         padding: 0 !important;
@@ -886,6 +1050,9 @@ article[contenteditable="true"] .table-wrap { outline: 1px dashed var(--line-str
     .page { max-width: none; padding: 0; }
     .hero { padding: 0 0 14pt; max-width: none; }
     .eyebrow, .hero-facts { display: none !important; }
+    .hero h1, .topic h2, .topic h3 {
+        font-family: Georgia, "PT Serif", "Times New Roman", serif !important;
+    }
     .hero h1 {
         margin: 0 0 6pt;
         color: #000 !important;
@@ -893,6 +1060,14 @@ article[contenteditable="true"] .table-wrap { outline: 1px dashed var(--line-str
         line-height: 1.1;
     }
     .hero h1 .years { color: #000 !important; font-size: .8em; }
+    .hero h1, .hero h1 .years, .topic h2, .num {
+        background: none !important;
+        -webkit-background-clip: border-box !important;
+        background-clip: border-box !important;
+        -webkit-text-fill-color: #000 !important;
+        color: #000 !important;
+        filter: none !important;
+    }
     .hero-lead {
         max-width: none;
         margin: 0 0 12pt;
@@ -964,6 +1139,7 @@ article[contenteditable="true"] .table-wrap { outline: 1px dashed var(--line-str
         border-left: 3pt solid #555;
         border-radius: 0;
         background: #f7f7f7 !important;
+        box-shadow: none !important;
         color: #000 !important;
         break-inside: avoid;
     }
@@ -972,6 +1148,8 @@ article[contenteditable="true"] .table-wrap { outline: 1px dashed var(--line-str
         margin: 10pt 0;
         border: none;
         border-radius: 0;
+        background: transparent !important;
+        box-shadow: none !important;
         overflow: visible !important;
     }
     .table-wrap table {
@@ -1695,7 +1873,7 @@ article[contenteditable="true"] .table-wrap { outline: 1px dashed var(--line-str
     if (!article) return;
 
     const CONTENT_KEY = 'history1914_1940_content_v1';
-    const THEME_KEY = 'history1914_theme';
+    const THEME_KEY = 'history1914_theme_v2';
     const MAX_HITS = 300;
     const originalArticle = article.innerHTML;
 
@@ -1739,26 +1917,26 @@ article[contenteditable="true"] .table-wrap { outline: 1px dashed var(--line-str
     /* ===== Тема ===== */
 
     function syncThemeUI() {
-        const dark = root.dataset.theme === 'dark';
+        const neon = root.dataset.theme !== 'light';
         if (themeBtn) {
-            themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
-            const label = dark ? 'Включить светлую тему' : 'Включить тёмную тему';
+            themeBtn.setAttribute('aria-pressed', neon ? 'true' : 'false');
+            const label = neon ? 'Включить светлую тему' : 'Включить неоновую тему';
             themeBtn.setAttribute('aria-label', label);
             themeBtn.title = label;
         }
         if (themeColorMeta) {
-            themeColorMeta.setAttribute('content', dark ? '#11151c' : '#245a7a');
+            themeColorMeta.setAttribute('content', neon ? '#070812' : '#245a7a');
         }
     }
 
-    if (root.dataset.theme !== 'light' && root.dataset.theme !== 'dark') {
-        root.dataset.theme = 'light';
+    if (root.dataset.theme !== 'light' && root.dataset.theme !== 'neon') {
+        root.dataset.theme = 'neon';
     }
     syncThemeUI();
 
     if (themeBtn) {
         themeBtn.addEventListener('click', function () {
-            const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+            const next = root.dataset.theme === 'light' ? 'neon' : 'light';
             root.dataset.theme = next;
             store.set(THEME_KEY, next);
             syncThemeUI();
