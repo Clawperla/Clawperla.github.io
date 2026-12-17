@@ -28,7 +28,8 @@
         (function () {
             try {
                 var savedTheme = localStorage.getItem('history1914_theme_v2');
-                document.documentElement.dataset.theme = savedTheme === 'light' ? 'light' : 'neon';
+                if (savedTheme !== 'neon' && savedTheme !== 'dark' && savedTheme !== 'light') savedTheme = 'neon';
+                document.documentElement.dataset.theme = savedTheme;
             } catch (error) {
                 document.documentElement.dataset.theme = 'neon';
             }
@@ -358,6 +359,30 @@ html[data-theme="neon"] .theme-icon-moon { display: none; }
 .icon-btn:hover { background: var(--paper-2); border-color: var(--line-strong); }
 .icon-btn:disabled { opacity: .4; cursor: default; }
 .icon-btn .icon { width: 16px; height: 16px; }
+
+
+/* ===== Выбор темы ===== */
+.theme-select {
+    min-height: 38px;
+    max-width: 132px;
+    padding: 8px 28px 8px 11px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background-color: var(--paper);
+    color: var(--text);
+    font: 600 .84rem/1.2 var(--font-sans);
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+        linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+}
+.theme-select:hover { border-color: var(--line-strong); }
+.theme-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* ===== Страница ===== */
 .page {
@@ -847,6 +872,7 @@ article[contenteditable="true"] .table-wrap { outline: 1px dashed var(--line-str
         min-height: 38px;
         padding: 0;
     }
+    .theme-select { max-width: 112px; padding: 8px 24px 8px 9px; }
     .brand { font-size: .96rem; }
     .brand-years { display: none; }
     .hero { padding: 36px 0 22px; }
@@ -1029,6 +1055,50 @@ html[data-theme="neon"] .skip-link {
 html[data-theme="neon"] .site-footer {
     border-top-color: rgba(0, 240, 255, .18);
 }
+
+/* ===== Тёмная тема (спокойная, без неона) ===== */
+html[data-theme="dark"] {
+    --bg: #11151c;
+    --bg-soft: #171c25;
+    --paper: #1a202a;
+    --paper-2: #161b23;
+    --text: #eae5da;
+    --muted: #aaa397;
+    --line: #2c3542;
+    --line-strong: #3b4655;
+    --accent: #92c2e1;
+    --accent-strong: #c3e2f5;
+    --accent-soft: #1d2c39;
+    --accent-2: #e28d76;
+    --date-bg: #4a3d1d;
+    --date-line: #77622a;
+    --highlight-bg: #3c3218;
+    --note-bg: #1b222d;
+    --note-border: #46505f;
+    --warn-bg: #2a2020;
+    --warn-border: #6e4339;
+    --ok-bg: #1e2a22;
+    --ok-border: #3d5a47;
+    --table-head: #232b37;
+    --mark-bg: #6b551d;
+    --mark-current: #d99a2b;
+    --mark-current-text: #17130a;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 22px 50px -36px rgba(0, 0, 0, .9);
+    --header-bg: rgba(17, 21, 28, .9);
+    --toast-bg: #eae5da;
+    --toast-text: #11151c;
+
+    color-scheme: dark;
+}
+html[data-theme="dark"] body {
+    background:
+        radial-gradient(70rem 32rem at 88% -8%, rgba(146, 194, 225, .07), transparent 62%),
+        radial-gradient(56rem 30rem at 0% 18%, rgba(226, 141, 118, .05), transparent 58%),
+        var(--bg);
+    background-attachment: fixed;
+}
+html[data-theme="dark"] #editBtn[aria-pressed="true"] { color: #0d1b26; }
+html[data-theme="dark"] .notice { border-color: #2d4a5d; }
 
 /* ===== Печать ===== */
 @media print {
@@ -1269,11 +1339,11 @@ html[data-theme="neon"] .site-footer {
                 <span class="brand-text">История России <span class="brand-years">1914–1940</span></span>
             </a>
             <div class="header-actions">
-                <button type="button" class="btn" id="themeToggle" aria-label="Включить тёмную тему" aria-pressed="false" title="Включить тёмную тему">
-                    <svg class="icon theme-icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
-                    <svg class="icon theme-icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
-                    <span class="btn-label">Тема</span>
-                </button>
+                <select id="themeSelect" class="theme-select" aria-label="Тема оформления" title="Тема оформления">
+                    <option value="neon">Неоновая</option>
+                    <option value="dark">Тёмная</option>
+                    <option value="light">Светлая</option>
+                </select>
                 <button type="button" class="btn" id="printBtn" aria-label="Печать или сохранение в PDF" title="Откроется диалог печати — выберите «Сохранить как PDF»">
                     <svg class="icon" aria-hidden="true"><use href="#i-printer"></use></svg>
                     <span class="btn-label">Печать / PDF</span>
@@ -1902,7 +1972,7 @@ html[data-theme="neon"] .site-footer {
     const editLabel = editBtn ? editBtn.querySelector('.btn-label') : null;
     const printBtn = byId('printBtn');
     const wordBtn = byId('wordBtn');
-    const themeBtn = byId('themeToggle');
+    const themeSelect = byId('themeSelect');
     const searchInput = byId('searchInput');
     const searchStatus = byId('searchStatus');
     const searchPrev = byId('searchPrev');
@@ -1917,26 +1987,22 @@ html[data-theme="neon"] .site-footer {
     /* ===== Тема ===== */
 
     function syncThemeUI() {
-        const neon = root.dataset.theme !== 'light';
-        if (themeBtn) {
-            themeBtn.setAttribute('aria-pressed', neon ? 'true' : 'false');
-            const label = neon ? 'Включить светлую тему' : 'Включить неоновую тему';
-            themeBtn.setAttribute('aria-label', label);
-            themeBtn.title = label;
-        }
+        const theme = root.dataset.theme === 'light' ? 'light' : (root.dataset.theme === 'dark' ? 'dark' : 'neon');
+        if (themeSelect) themeSelect.value = theme;
         if (themeColorMeta) {
-            themeColorMeta.setAttribute('content', neon ? '#070812' : '#245a7a');
+            themeColorMeta.setAttribute('content', theme === 'light' ? '#245a7a' : (theme === 'dark' ? '#11151c' : '#070812'));
         }
     }
 
-    if (root.dataset.theme !== 'light' && root.dataset.theme !== 'neon') {
+    if (root.dataset.theme !== 'light' && root.dataset.theme !== 'dark' && root.dataset.theme !== 'neon') {
         root.dataset.theme = 'neon';
     }
     syncThemeUI();
 
-    if (themeBtn) {
-        themeBtn.addEventListener('click', function () {
-            const next = root.dataset.theme === 'light' ? 'neon' : 'light';
+    if (themeSelect) {
+        themeSelect.addEventListener('change', function () {
+            const next = themeSelect.value;
+            if (next !== 'light' && next !== 'dark' && next !== 'neon') return;
             root.dataset.theme = next;
             store.set(THEME_KEY, next);
             syncThemeUI();
